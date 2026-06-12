@@ -73,12 +73,12 @@ export default function Testimonials() {
 
         <div className="relative">
           {/* Left Arrow */}
-          <button onClick={prev} className="absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-gray-600 hover:text-black z-20 transition-transform hover:scale-110">
+          <button onClick={prev} className="absolute -left-2 md:-left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-gray-600 hover:text-black z-20 transition-transform hover:scale-110">
             <ChevronLeft className="w-6 h-6" />
           </button>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-hidden pb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-hidden pb-4 px-2 md:px-0">
             <AnimatePresence mode="popLayout">
               {visibleReviews.map((r, i) => (
                 <motion.div
@@ -87,7 +87,7 @@ export default function Testimonials() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="bg-white rounded-xl p-6 text-left shadow-sm hover:shadow-lg transition-shadow duration-300 h-full flex flex-col"
+                  className={`bg-white rounded-xl p-6 text-left shadow-sm hover:shadow-lg transition-shadow duration-300 h-full flex-col ${i === 0 ? 'flex' : i === 1 ? 'hidden md:flex' : 'hidden lg:flex'}`}
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-3">
@@ -122,7 +122,7 @@ export default function Testimonials() {
           </div>
 
           {/* Right Arrow */}
-          <button onClick={next} className="absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-gray-600 hover:text-black z-20 transition-transform hover:scale-110">
+          <button onClick={next} className="absolute -right-2 md:-right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-gray-600 hover:text-black z-20 transition-transform hover:scale-110">
             <ChevronRight className="w-6 h-6" />
           </button>
         </div>

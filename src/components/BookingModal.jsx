@@ -150,7 +150,7 @@ export default function BookingModal({ isOpen, onClose, selectedService }) {
                   </div>
 
                   {/* Date and Time Row */}
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="flex items-center gap-2 font-sans text-xs font-bold tracking-widest text-[#c9a050] uppercase mb-2">
                         <Calendar className="w-4 h-4" /> Date
